@@ -1,0 +1,51 @@
+# Prompt before pushing changes outside the local environment.
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "External publication should stay a deliberate human decision.",
+    match = [
+        "git push",
+        "git push origin main",
+    ],
+)
+
+# Prompt before creating pull requests from the CLI.
+prefix_rule(
+    pattern = ["gh", "pr", "create"],
+    decision = "prompt",
+    justification = "PR creation exposes work externally and should be reviewed.",
+    match = [
+        "gh pr create",
+        "gh pr create --fill",
+    ],
+)
+
+# Prompt before tagging releases.
+prefix_rule(
+    pattern = ["git", "tag"],
+    decision = "prompt",
+    justification = "Release tags should be deliberate and traceable.",
+    match = [
+        "git tag v0.1.0",
+    ],
+)
+
+# Block sudo outside the sandbox.
+prefix_rule(
+    pattern = ["sudo"],
+    decision = "forbidden",
+    justification = "Do not escalate privileges from Codex in this project.",
+    match = [
+        "sudo rm -rf /tmp/example",
+    ],
+)
+
+# Block recursive rm -rf outside the sandbox.
+prefix_rule(
+    pattern = ["rm", "-rf"],
+    decision = "forbidden",
+    justification = "Recursive forced deletion outside the sandbox is not allowed here.",
+    match = [
+        "rm -rf tmp-folder",
+    ],
+)

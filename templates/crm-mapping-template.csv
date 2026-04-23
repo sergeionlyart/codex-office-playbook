@@ -1,0 +1,4 @@
+source_system,source_field,target_system,target_field,transform,required,notes
+website,name,crm,lead_name,strip_whitespace,yes,
+website,phone,crm,phone,normalize_phone,yes,
+website,message,notion,request_body,none,no,

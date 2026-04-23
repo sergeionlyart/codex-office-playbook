@@ -1,0 +1,36 @@
+# Project-scoped Codex configuration for office automation work.
+# Keep this file modest: shared defaults live here, business rules live in AGENTS.md.
+
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+model_reasoning_effort = "medium"
+model_reasoning_summary = "auto"
+model_verbosity = "medium"
+file_opener = "vscode"
+project_root_markers = [".git"]
+
+[sandbox_workspace_write]
+network_access = false
+writable_roots = []
+
+[agents]
+max_threads = 4
+max_depth = 1
+job_max_runtime_seconds = 1800
+
+# Example MCP placeholders.
+# Uncomment and adapt only after your server details are known.
+#
+# [mcp_servers]
+# [mcp_servers.company_crm]
+# url = "https://mcp.example.com"
+# required = false
+#
+# [mcp_servers.docs]
+# command = "npx"
+# args = ["-y", "@upstash/context7-mcp"]
+
+# Optional per-skill disable switch:
+# [[skills.config]]
+# path = "skills/example/SKILL.md"
+# enabled = false
